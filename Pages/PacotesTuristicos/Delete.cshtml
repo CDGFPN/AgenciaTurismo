@@ -1,0 +1,67 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.PacotesTuristicos.DeleteModel
+@{
+    ViewData["Title"] = "Excluir Pacote";
+    var cultura = new System.Globalization.CultureInfo("pt-BR");
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="Index">Pacotes</a></li>
+                <li class="breadcrumb-item active">Excluir</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-trash me-1"></i>Exclusão Lógica de Pacote Turístico
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-warning d-flex align-items-start">
+                    <i class="bi bi-shield-exclamation fs-4 me-3 text-warning"></i>
+                    <div>
+                        <strong>Exclusão Lógica (Soft Delete)</strong><br />
+                        O pacote não será removido fisicamente. O campo <code>IsDeleted</code>
+                        será marcado como <code>true</code> e a data registrada em <code>DeletedAt</code>.
+                        As reservas existentes são preservadas no histórico.
+                    </div>
+                </div>
+
+                <div class="card bg-light mb-4">
+                    <div class="card-body">
+                        <div class="row mb-2">
+                            <div class="col-sm-3 text-muted">Título</div>
+                            <div class="col-sm-9 fw-bold">@Model.Pacote.Titulo</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-sm-3 text-muted">Data Início</div>
+                            <div class="col-sm-9">@Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-sm-3 text-muted">Preço</div>
+                            <div class="col-sm-9">@Model.Pacote.Preco.ToString("C", cultura)</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3 text-muted">Reservas</div>
+                            <div class="col-sm-9">@Model.Pacote.Reservas.Count reserva(s) vinculada(s)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="post">
+                    <input type="hidden" asp-for="Pacote.Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>Confirmar Exclusão Lógica
+                        </button>
+                        <a asp-page="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

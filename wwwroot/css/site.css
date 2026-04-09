@@ -1,0 +1,291 @@
+:root {
+    --at-bg:          #0d0f18;
+    --at-surface:     #141720;
+    --at-surface-2:   #1c2030;
+    --at-surface-3:   #252a3a;
+    --at-border:      #2e3348;
+    --at-accent:      #7c83f5;
+    --at-accent-dim:  #4f56c8;
+    --at-text:        #d4d8f0;
+    --at-text-muted:  #7880a8;
+    --at-success:     #34d399;
+    --at-warning:     #fbbf24;
+    --at-danger:      #f87171;
+    --at-info:        #38bdf8;
+}
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* ── Base ── */
+body {
+    background-color: var(--at-bg);
+    color: var(--at-text);
+}
+
+/* ── Navbar ── */
+.navbar {
+    background-color: var(--at-surface) !important;
+    border-bottom: 1px solid var(--at-border);
+    box-shadow: 0 1px 12px rgba(0, 0, 0, .5) !important;
+}
+
+.navbar-brand {
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    color: var(--at-accent) !important;
+}
+
+.navbar-brand:hover {
+    color: #fff !important;
+}
+
+.navbar .nav-link {
+    color: var(--at-text-muted) !important;
+    transition: color .15s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: var(--at-text) !important;
+}
+
+/* ── Dropdown ── */
+.dropdown-menu {
+    background-color: var(--at-surface-2);
+    border: 1px solid var(--at-border);
+    box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+
+.dropdown-item {
+    color: var(--at-text-muted);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--at-surface-3);
+    color: var(--at-text);
+}
+
+/* ── Cards ── */
+.card {
+    background-color: var(--at-surface);
+    border: 1px solid var(--at-border);
+    border-radius: 0.6rem;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--at-border);
+    border-radius: 0.6rem 0.6rem 0 0 !important;
+}
+
+/* sobreposição dos card-header coloridos do Bootstrap para ficarem mais escuros */
+.card-header.bg-primary   { background-color: #1e2a5e !important; color: #a5b4fc !important; }
+.card-header.bg-success   { background-color: #0f3425 !important; color: #6ee7b7 !important; }
+.card-header.bg-warning   { background-color: #3a2800 !important; color: #fcd34d !important; }
+.card-header.bg-danger    { background-color: #3b1212 !important; color: #fca5a5 !important; }
+.card-header.bg-info      { background-color: #0c2d3e !important; color: #7dd3fc !important; }
+.card-header.bg-secondary { background-color: #1e2230 !important; color: #94a3b8 !important; }
+
+.card-body {
+    color: var(--at-text);
+}
+
+/* ── Tables ── */
+.table {
+    --bs-table-bg: var(--at-surface);
+    --bs-table-striped-bg: var(--at-surface-2);
+    --bs-table-hover-bg: var(--at-surface-3);
+    --bs-table-border-color: var(--at-border);
+    color: var(--at-text);
+}
+
+.table thead th {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--at-text-muted);
+    border-bottom: 2px solid var(--at-border);
+}
+
+.table-primary {
+    --bs-table-bg: #1e2a5e;
+    --bs-table-hover-bg: #263478;
+    color: #c7d2fe;
+}
+
+.table-success {
+    --bs-table-bg: #0f3425;
+    color: #6ee7b7;
+}
+
+.table-light {
+    --bs-table-bg: var(--at-surface-2);
+    color: var(--at-text-muted);
+}
+
+/* ── Forms ── */
+.form-control,
+.form-select {
+    background-color: var(--at-surface-2);
+    border: 1px solid var(--at-border);
+    color: var(--at-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--at-surface-2);
+    border-color: var(--at-accent);
+    color: var(--at-text);
+    box-shadow: 0 0 0 3px rgba(124, 131, 245, .2);
+}
+
+.form-control::placeholder {
+    color: var(--at-text-muted);
+}
+
+.input-group-text {
+    background-color: var(--at-surface-3);
+    border-color: var(--at-border);
+    color: var(--at-text-muted);
+}
+
+.form-text {
+    color: var(--at-text-muted);
+}
+
+.form-check-input {
+    background-color: var(--at-surface-3);
+    border-color: var(--at-border);
+}
+
+.form-check-input:checked {
+    background-color: var(--at-accent-dim);
+    border-color: var(--at-accent-dim);
+}
+
+/* ── Alerts ── */
+.alert-success  { background-color: #0f3425; border-color: #1a4d35; color: #6ee7b7; }
+.alert-danger   { background-color: #3b1212; border-color: #5a1e1e; color: #fca5a5; }
+.alert-warning  { background-color: #3a2800; border-color: #5a3e00; color: #fcd34d; }
+.alert-info     { background-color: #0c2d3e; border-color: #1a4258; color: #7dd3fc; }
+.alert-secondary{ background-color: var(--at-surface-2); border-color: var(--at-border); color: var(--at-text-muted); }
+.alert-light    { background-color: var(--at-surface-2); border-color: var(--at-border); color: var(--at-text-muted); }
+
+/* ── Badges ── */
+.badge.bg-primary   { background-color: var(--at-accent-dim) !important; }
+.badge.bg-secondary { background-color: var(--at-surface-3) !important; color: var(--at-text-muted) !important; }
+
+/* ── Buttons (outline variants) ── */
+.btn-outline-secondary {
+    color: var(--at-text-muted);
+    border-color: var(--at-border);
+}
+.btn-outline-secondary:hover {
+    background-color: var(--at-surface-3);
+    color: var(--at-text);
+    border-color: var(--at-border);
+}
+
+.btn-outline-light {
+    color: var(--at-text-muted);
+    border-color: var(--at-border);
+}
+.btn-outline-light:hover {
+    background-color: var(--at-surface-3);
+    color: var(--at-text);
+}
+
+/* ── List groups ── */
+.list-group-item {
+    background-color: var(--at-surface);
+    border-color: var(--at-border);
+    color: var(--at-text);
+}
+
+.list-group-item-action:hover,
+.list-group-item-action:focus {
+    background-color: var(--at-surface-3);
+    color: var(--at-text);
+}
+
+.list-group-item.active {
+    background-color: var(--at-accent-dim);
+    border-color: var(--at-accent-dim);
+}
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+    --bs-breadcrumb-divider-color: var(--at-text-muted);
+    --bs-breadcrumb-item-active-color: var(--at-text-muted);
+}
+
+.breadcrumb-item a {
+    color: var(--at-accent);
+    text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+    color: #fff;
+}
+
+/* ── Code / Pre ── */
+code {
+    color: var(--at-accent);
+    background-color: var(--at-surface-3);
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+}
+
+pre {
+    font-family: 'Consolas', 'Monaco', monospace;
+    background-color: var(--at-surface-2) !important;
+    color: var(--at-text) !important;
+    border: 1px solid var(--at-border);
+    border-radius: 0.5rem;
+}
+
+.font-monospace {
+    font-size: 0.85rem;
+}
+
+/* bg-light overrides para dark */
+.bg-light {
+    background-color: var(--at-surface-2) !important;
+}
+
+/* ── Progress bars ── */
+.progress {
+    background-color: var(--at-surface-3);
+}
+
+/* ── Footer ── */
+footer {
+    background-color: var(--at-surface) !important;
+    border-top: 1px solid var(--at-border) !important;
+    color: var(--at-text-muted);
+    margin-top: auto;
+}
+
+/* ── Scrollbar (webkit) ── */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--at-surface);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--at-border);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--at-text-muted);
+}

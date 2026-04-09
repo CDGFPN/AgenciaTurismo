@@ -1,0 +1,76 @@
+@page
+@model AgenciaTurismo.Pages.Delegates.DescontoModel
+@{
+    ViewData["Title"] = "Delegate — Cálculo de Desconto";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h2 class="mb-1"><i class="bi bi-tag-fill text-success me-2"></i>Cálculo de Desconto</h2>
+        <p class="text-muted mb-4">
+            Demonstração do uso de <strong>delegate personalizado</strong> (<code>CalculateDelegate</code>)
+            para encapsular a lógica de desconto sobre o preço de um pacote turístico.
+        </p>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+                <i class="bi bi-code-slash me-1"></i>Exercício 1 — Delegate Personalizado
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Preco" class="form-label fw-semibold">Preço do Pacote (R$)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">R$</span>
+                            <input asp-for="Preco" class="form-control" type="number" step="0.01" min="0" placeholder="Ex: 2500.00" />
+                        </div>
+                        <span asp-validation-for="Preco" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="TipoDesconto" class="form-label fw-semibold">Tipo de Desconto</label>
+                        <select asp-for="TipoDesconto" class="form-select">
+                            <option value="10">10% de desconto</option>
+                            <option value="5">5% de desconto</option>
+                            <option value="20">20% de desconto</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-calculator me-1"></i>Aplicar Desconto
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        @if (Model.ResultadoCalculado)
+        {
+            <div class="alert alert-success shadow-sm">
+                <h5 class="alert-heading"><i class="bi bi-check-circle me-2"></i>Resultado</h5>
+                <div class="row text-center">
+                    <div class="col">
+                        <div class="small text-muted">Preço Original</div>
+                        <div class="fs-5 fw-bold">@Model.Preco.ToString("C", new System.Globalization.CultureInfo("pt-BR"))</div>
+                    </div>
+                    <div class="col">
+                        <div class="small text-muted">Desconto (@Model.TipoDesconto%)</div>
+                        <div class="fs-5 fw-bold text-danger">
+                            -@((Model.Preco - Model.PrecoComDesconto).ToString("C", new System.Globalization.CultureInfo("pt-BR")))
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="small text-muted">Preço Final</div>
+                        <div class="fs-5 fw-bold text-success">@Model.PrecoComDesconto.ToString("C", new System.Globalization.CultureInfo("pt-BR"))</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-light border-0 mt-3">
+                <div class="card-body small">
+                    <strong>Como funciona:</strong> o delegate <code>CalculateDelegate</code> é do tipo
+                    <code>delegate decimal CalculateDelegate(decimal preco)</code>. A instância
+                    <code>DescontoService.AplicarDesconto@(Model.TipoDesconto)Porcento</code>
+                    encapsula a expressão lambda que aplica o desconto, sendo invocada com o valor informado.
+                </div>
+            </div>
+        }
+    </div>
+</div>

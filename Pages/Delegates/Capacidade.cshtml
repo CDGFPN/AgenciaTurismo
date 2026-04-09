@@ -1,0 +1,126 @@
+@page
+@model AgenciaTurismo.Pages.Delegates.CapacidadeModel
+@{
+    ViewData["Title"] = "Evento de Capacidade";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <h2 class="mb-1"><i class="bi bi-bell-fill text-danger me-2"></i>Evento de Alerta de Capacidade</h2>
+        <p class="text-muted mb-4">
+            Demonstração do evento <strong>CapacityReached</strong> na classe
+            <code>ReservaCapacidadeService</code>. O evento é disparado quando o número de reservas
+            de um pacote atinge o limite máximo, registrando o alerta via delegate no console.
+        </p>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-code-slash me-1"></i>Exercício 4 — Evento Personalizado
+            </div>
+            <div class="card-body">
+                <div class="bg-light p-3 rounded font-monospace small mb-3">
+                    <span class="text-success">// Declaração do evento na classe de serviço</span><br />
+                    <span class="text-primary">public event</span> EventHandler&lt;CapacidadeAtingidaEventArgs&gt;? CapacityReached;<br /><br />
+                    <span class="text-success">// Handler registrado com delegate no construtor</span><br />
+                    CapacityReached <span class="text-warning">+=</span> OnCapacityReached;<br /><br />
+                    <span class="text-success">// Disparo do evento ao atingir capacidade máxima</span><br />
+                    <span class="text-primary">if</span> (totalAposReserva &gt;= pacote.CapacidadeMaxima)<br />
+                    &nbsp;&nbsp;&nbsp;&nbsp;CapacityReached?.Invoke(<span class="text-primary">this</span>, <span class="text-primary">new</span> CapacidadeAtingidaEventArgs(pacote, totalAposReserva));
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.MensagemAlerta))
+        {
+            <div class="alert @(Model.AlertaSucesso ? "alert-success" : "alert-danger") shadow-sm mb-4">
+                <i class="bi bi-@(Model.AlertaSucesso ? "check-circle" : "exclamation-triangle") me-2"></i>
+                @Model.MensagemAlerta
+            </div>
+        }
+
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <i class="bi bi-suitcase me-1"></i>Status de Capacidade dos Pacotes
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Pacote</th>
+                            <th class="text-center">Participantes</th>
+                            <th class="text-center">Capacidade</th>
+                            <th class="text-center">Disponível</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Pacotes.Any())
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    Nenhum pacote cadastrado.
+                                    <a asp-page="/PacotesTuristicos/Create">Cadastrar pacote</a>
+                                </td>
+                            </tr>
+                        }
+                        @foreach (var item in Model.Pacotes)
+                        {
+                            var percentual = item.CapacidadeMaxima > 0
+                                ? (double)item.TotalReservas / item.CapacidadeMaxima * 100
+                                : 0;
+                            var barClass = percentual >= 100 ? "bg-danger" : percentual >= 80 ? "bg-warning" : "bg-success";
+                            <tr>
+                                <td>@item.Titulo</td>
+                                <td class="text-center">@item.TotalReservas</td>
+                                <td class="text-center">@item.CapacidadeMaxima</td>
+                                <td class="text-center">
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar @barClass" style="width: @Math.Min(percentual, 100)%">
+                                            @item.VagasDisponiveis vagas
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    @if (item.VagasDisponiveis == 0)
+                                    {
+                                        <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Lotado</span>
+                                    }
+                                    else if (percentual >= 80)
+                                    {
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-exclamation me-1"></i>Quase cheio</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success"><i class="bi bi-check me-1"></i>Disponível</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (item.VagasDisponiveis > 0)
+                                    {
+                                        <form method="post">
+                                            <input type="hidden" name="pacoteId" value="@item.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-lightning me-1"></i>Simular Lotação
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Esgotado</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="alert alert-secondary small mt-3">
+            <i class="bi bi-info-circle me-1"></i>
+            O botão <strong>"Simular Lotação"</strong> registra o alerta no terminal da aplicação via evento
+            <code>CapacityReached</code>. Verifique o console do servidor para ver o log gerado pelo delegate handler.
+        </div>
+    </div>
+</div>

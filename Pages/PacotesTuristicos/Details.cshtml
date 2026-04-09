@@ -1,0 +1,164 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.PacotesTuristicos.DetailsModel
+@{
+    ViewData["Title"] = "Detalhes do Pacote";
+    var cultura = new System.Globalization.CultureInfo("pt-BR");
+    var vagas = Model.Pacote.CapacidadeMaxima - Model.Pacote.Reservas.Sum(r => r.NumeroParticipantes);
+    var disponivel = Model.Pacote.DataInicio > DateTime.Now && vagas > 0;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="Index">Pacotes</a></li>
+                <li class="breadcrumb-item active">@Model.Pacote.Titulo</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-suitcase me-2"></i>@Model.Pacote.Titulo</h5>
+                <div class="d-flex gap-2 align-items-center">
+                    @if (disponivel)
+                    {
+                        <span class="badge bg-success">Disponível</span>
+                    }
+                    else if (Model.Pacote.DataInicio <= DateTime.Now)
+                    {
+                        <span class="badge bg-secondary">Encerrado</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Esgotado</span>
+                    }
+                    <span class="badge bg-white text-primary">#@Model.Pacote.Id</span>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <p class="text-muted">@Model.Pacote.Descricao</p>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-calendar3 text-primary fs-5"></i>
+                                    <div>
+                                        <div class="small text-muted">Data de Início</div>
+                                        <div class="fw-semibold">@Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-people text-primary fs-5"></i>
+                                    <div>
+                                        <div class="small text-muted">Capacidade</div>
+                                        <div class="fw-semibold">@Model.Pacote.Reservas.Sum(r => r.NumeroParticipantes) / @Model.Pacote.CapacidadeMaxima participantes</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-ticket-perforated text-success fs-5"></i>
+                                    <div>
+                                        <div class="small text-muted">Vagas Restantes</div>
+                                        <div class="fw-semibold @(vagas == 0 ? "text-danger" : "text-success")">
+                                            @vagas vaga(s)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-currency-dollar text-success fs-5"></i>
+                                    <div>
+                                        <div class="small text-muted">Preço por Pessoa</div>
+                                        <div class="fw-bold fs-5 text-success">@Model.Pacote.Preco.ToString("C", cultura)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <h6 class="fw-semibold mb-3">
+                            <i class="bi bi-geo-alt me-1 text-danger"></i>Destinos do Pacote
+                        </h6>
+                        @if (!Model.Pacote.PacoteDestinos.Any())
+                        {
+                            <p class="text-muted small">Nenhum destino vinculado.</p>
+                        }
+                        else
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var pd in Model.Pacote.PacoteDestinos)
+                                {
+                                    <div class="list-group-item px-0 py-2">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="badge bg-secondary">@pd.CidadeDestino?.PaisDestino?.Sigla</span>
+                                            <div>
+                                                <div class="fw-semibold small">@pd.CidadeDestino?.Nome</div>
+                                                <div class="text-muted" style="font-size:0.75rem;">@pd.CidadeDestino?.PaisDestino?.Nome</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Pacote.Reservas.Any())
+        {
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <i class="bi bi-calendar-check me-1"></i>Reservas (@Model.Pacote.Reservas.Count)
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Data da Reserva</th>
+                                <th class="text-center">Participantes</th>
+                                <th>Valor Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var reserva in Model.Pacote.Reservas)
+                            {
+                                <tr>
+                                    <td>@(reserva.Cliente?.Nome ?? "Cliente removido")</td>
+                                    <td>@reserva.DataReserva.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-center">@reserva.NumeroParticipantes</td>
+                                    <td class="fw-semibold text-success">
+                                        @((Model.Pacote.Preco * reserva.NumeroParticipantes).ToString("C", cultura))
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        <div class="d-flex gap-2">
+            @if (disponivel)
+            {
+                <a asp-page="/Reservas/Create" asp-route-pacoteId="@Model.Pacote.Id" class="btn btn-success">
+                    <i class="bi bi-calendar-plus me-1"></i>Fazer Reserva
+                </a>
+            }
+            <a asp-page="Edit" asp-route-id="@Model.Pacote.Id" class="btn btn-warning">
+                <i class="bi bi-pencil me-1"></i>Editar
+            </a>
+            <a asp-page="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Voltar
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,130 @@
+@page
+@model AgenciaTurismo.Pages.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="text-center py-4 mb-5">
+    <i class="bi bi-airplane-fill text-primary" style="font-size: 4rem;"></i>
+    <h1 class="display-5 fw-bold mt-3">Sistema de Gerenciamento</h1>
+    <p class="lead text-muted">Agência de Turismo — ASP.NET Core Razor Pages + EF Core</p>
+</div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm h-100 border-0 bg-primary bg-opacity-10">
+                <div class="card-body py-4">
+                    <i class="bi bi-people-fill text-primary fs-1 mb-3 d-block"></i>
+                    <h2 class="fw-bold text-primary">@Model.TotalClientes</h2>
+                    <p class="text-muted mb-3">Clientes</p>
+                    <a asp-page="/Clientes/Index" class="btn btn-primary btn-sm">Ver todos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm h-100 border-0 bg-success bg-opacity-10">
+                <div class="card-body py-4">
+                    <i class="bi bi-suitcase-fill text-success fs-1 mb-3 d-block"></i>
+                    <h2 class="fw-bold text-success">@Model.TotalPacotes</h2>
+                    <p class="text-muted mb-3">Pacotes</p>
+                    <a asp-page="/PacotesTuristicos/Index" class="btn btn-success btn-sm">Ver todos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm h-100 border-0 bg-warning bg-opacity-10">
+                <div class="card-body py-4">
+                    <i class="bi bi-calendar-check-fill text-warning fs-1 mb-3 d-block"></i>
+                    <h2 class="fw-bold text-warning">@Model.TotalReservas</h2>
+                    <p class="text-muted mb-3">Reservas</p>
+                    <a asp-page="/Reservas/Index" class="btn btn-warning btn-sm">Ver todas</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm h-100 border-0 bg-info bg-opacity-10">
+                <div class="card-body py-4">
+                    <i class="bi bi-geo-alt-fill text-info fs-1 mb-3 d-block"></i>
+                    <h2 class="fw-bold text-info">@Model.TotalDestinos</h2>
+                    <p class="text-muted mb-3">Destinos</p>
+                    <a asp-page="/CidadesDestino/Index" class="btn btn-info btn-sm text-white">Ver todos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <i class="bi bi-suitcase me-1"></i>Próximos Pacotes Disponíveis
+                </div>
+                <div class="list-group list-group-flush">
+                    @if (!Model.ProximosPacotes.Any())
+                    {
+                        <div class="list-group-item text-center text-muted py-3">
+                            Nenhum pacote com data futura.
+                        </div>
+                    }
+                    @foreach (var p in Model.ProximosPacotes)
+                    {
+                        <a asp-page="/PacotesTuristicos/Details" asp-route-id="@p.Id"
+                           class="list-group-item list-group-item-action">
+                            <div class="d-flex justify-content-between">
+                                <strong>@p.Titulo</strong>
+                                <span class="badge bg-success">@p.Preco.ToString("C", new System.Globalization.CultureInfo("pt-BR"))</span>
+                            </div>
+                            <small class="text-muted">
+                                <i class="bi bi-calendar3 me-1"></i>@p.DataInicio.ToString("dd/MM/yyyy") &nbsp;|&nbsp;
+                                <i class="bi bi-people me-1"></i>@(p.CapacidadeMaxima - p.Reservas.Sum(r => r.NumeroParticipantes)) vagas
+                            </small>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <i class="bi bi-code-slash me-1"></i>Demonstrações de Delegates
+                </div>
+                <div class="list-group list-group-flush">
+                    <a asp-page="/Delegates/Desconto" class="list-group-item list-group-item-action">
+                        <i class="bi bi-tag-fill text-success me-2"></i>
+                        <strong>Ex. 1</strong> — Delegate Personalizado (Desconto)
+                    </a>
+                    <a asp-page="/Delegates/Logs" class="list-group-item list-group-item-action">
+                        <i class="bi bi-journal-text text-info me-2"></i>
+                        <strong>Ex. 2</strong> — Multicast Delegate (Logs)
+                    </a>
+                    <a asp-page="/Delegates/Calculo" class="list-group-item list-group-item-action">
+                        <i class="bi bi-calculator text-warning me-2"></i>
+                        <strong>Ex. 3</strong> — Func&lt;int, int, decimal&gt; (Cálculo)
+                    </a>
+                    <a asp-page="/Delegates/Capacidade" class="list-group-item list-group-item-action">
+                        <i class="bi bi-bell-fill text-danger me-2"></i>
+                        <strong>Ex. 4</strong> — Evento CapacityReached
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card shadow-sm p-4">
+                <i class="bi bi-lock-fill fs-1 text-muted mb-3"></i>
+                <h4>Acesso Restrito</h4>
+                <p class="text-muted">Faça login para acessar o sistema de gerenciamento da agência.</p>
+                <a asp-page="/Account/Login" class="btn btn-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Fazer Login
+                </a>
+            </div>
+        </div>
+    </div>
+}

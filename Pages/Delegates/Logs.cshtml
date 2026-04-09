@@ -1,0 +1,88 @@
+@page
+@model AgenciaTurismo.Pages.Delegates.LogsModel
+@{
+    ViewData["Title"] = "Multicast Delegate — Logs";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <h2 class="mb-1"><i class="bi bi-journal-text text-info me-2"></i>Multicast Delegate — Registro de Logs</h2>
+        <p class="text-muted mb-4">
+            Demonstração de <strong>multicast delegate</strong> com <code>Action&lt;string&gt;</code>
+            encadeando três métodos: <code>LogToConsole</code>, <code>LogToFile</code> e <code>LogToMemory</code>.
+        </p>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white">
+                <i class="bi bi-code-slash me-1"></i>Exercício 2 — Multicast Delegate
+            </div>
+            <div class="card-body">
+                <div class="bg-light p-3 rounded font-monospace small mb-3">
+                    <span class="text-success">// Composição do multicast delegate</span><br />
+                    <span class="text-primary">Action&lt;string&gt;</span> _logger = LogToConsole;<br />
+                    _logger <span class="text-warning">+=</span> LogToFile;<br />
+                    _logger <span class="text-warning">+=</span> LogToMemory;<br /><br />
+                    <span class="text-success">// Invocação — todos os três métodos são chamados em sequência</span><br />
+                    _logger(entrada);
+                </div>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Mensagem" class="form-label fw-semibold">Mensagem para registrar</label>
+                        <input asp-for="Mensagem" class="form-control" placeholder="Ex: Criação de reserva para pacote #123" />
+                        <span asp-validation-for="Mensagem" class="text-danger small"></span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-info text-white">
+                            <i class="bi bi-send me-1"></i>Registrar Log
+                        </button>
+                        <button type="submit" asp-page-handler="Limpar" class="btn btn-outline-secondary">
+                            <i class="bi bi-trash me-1"></i>Limpar Logs
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        @if (Model.Logs.Any())
+        {
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-memory me-1"></i>Logs em Memória (@Model.Logs.Count entradas)</span>
+                    <span class="badge bg-success">LogToMemory ativo</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush" style="max-height: 350px; overflow-y: auto;">
+                        @foreach (var log in Model.Logs.AsEnumerable().Reverse())
+                        {
+                            <div class="list-group-item list-group-item-action font-monospace small py-2">
+                                <i class="bi bi-dot text-success"></i>@log
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="alert alert-secondary small">
+                        <i class="bi bi-terminal me-1"></i>
+                        <strong>LogToConsole:</strong> saída visível no terminal onde a aplicação está rodando.
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="alert alert-secondary small">
+                        <i class="bi bi-file-text me-1"></i>
+                        <strong>LogToFile:</strong> salvo em <code>wwwroot/files/system.log</code>.
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-light border">
+                <i class="bi bi-info-circle me-1"></i>Nenhum log registrado ainda. Use o formulário acima.
+            </div>
+        }
+    </div>
+</div>

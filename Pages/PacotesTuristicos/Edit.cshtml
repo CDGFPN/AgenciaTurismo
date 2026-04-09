@@ -1,0 +1,95 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.PacotesTuristicos.EditModel
+@{
+    ViewData["Title"] = "Editar Pacote";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="Index">Pacotes</a></li>
+                <li class="breadcrumb-item active">Editar</li>
+            </ol>
+        </nav>
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <i class="bi bi-pencil me-1"></i>Editar Pacote — #@Model.Pacote.Id
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    <input type="hidden" asp-for="Pacote.Id" />
+
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label asp-for="Pacote.Titulo" class="form-label fw-semibold">Título</label>
+                            <input asp-for="Pacote.Titulo" class="form-control" />
+                            <span asp-validation-for="Pacote.Titulo" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Pacote.DataInicio" class="form-label fw-semibold">Data de Início</label>
+                            <input asp-for="Pacote.DataInicio" class="form-control" type="date" />
+                            <span asp-validation-for="Pacote.DataInicio" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Pacote.Descricao" class="form-label fw-semibold">Descrição</label>
+                        <textarea asp-for="Pacote.Descricao" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Pacote.Descricao" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Pacote.Preco" class="form-label fw-semibold">Preço por Pessoa (R$)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">R$</span>
+                                <input asp-for="Pacote.Preco" class="form-control" type="number" step="0.01" min="0.01" />
+                            </div>
+                            <span asp-validation-for="Pacote.Preco" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Pacote.CapacidadeMaxima" class="form-label fw-semibold">Capacidade Máxima</label>
+                            <input asp-for="Pacote.CapacidadeMaxima" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="Pacote.CapacidadeMaxima" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-geo-alt me-1"></i>Cidades de Destino
+                        </label>
+                        <div class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                            @foreach (var cidade in Model.CidadesDisponiveis)
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                           name="CidadeIds" value="@cidade.Id"
+                                           id="cidade_@cidade.Id"
+                                           @(Model.CidadeIdsSelecionados.Contains(cidade.Id) ? "checked" : "") />
+                                    <label class="form-check-label" for="cidade_@cidade.Id">
+                                        @cidade.Nome
+                                        <span class="badge bg-secondary ms-1">@cidade.PaisDestino?.Sigla</span>
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-check-lg me-1"></i>Salvar
+                        </button>
+                        <a asp-page="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Voltar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

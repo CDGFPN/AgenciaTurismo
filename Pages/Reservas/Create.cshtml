@@ -1,0 +1,110 @@
+@page
+@model AgenciaTurismo.Pages.Reservas.CreateModel
+@{
+    ViewData["Title"] = "Nova Reserva";
+    var cultura = new System.Globalization.CultureInfo("pt-BR");
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="Index">Reservas</a></li>
+                <li class="breadcrumb-item active">Nova Reserva</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-calendar-plus me-1"></i>Cadastrar Nova Reserva
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted small mb-4">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Exercício 5 (Obj. 1) — validação com <code>ModelState.IsValid</code> e regras de negócio:
+                    pacote com data futura, vagas disponíveis e sem reserva duplicada na mesma data.
+                </p>
+
+                @if (!string.IsNullOrEmpty(Model.MensagemErro))
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle me-1"></i>@Model.MensagemErro
+                    </div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Reserva.ClienteId" class="form-label fw-semibold">
+                            <i class="bi bi-person me-1"></i>Cliente
+                        </label>
+                        <select asp-for="Reserva.ClienteId" class="form-select"
+                                asp-items="Model.ClientesSelectList">
+                            <option value="">-- Selecione um cliente --</option>
+                        </select>
+                        <span asp-validation-for="Reserva.ClienteId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Reserva.PacoteTuristicoId" class="form-label fw-semibold">
+                            <i class="bi bi-suitcase me-1"></i>Pacote Turístico
+                        </label>
+                        <select asp-for="Reserva.PacoteTuristicoId" class="form-select"
+                                asp-items="Model.PacotesSelectList"
+                                id="pacoteSelect">
+                            <option value="">-- Selecione um pacote --</option>
+                        </select>
+                        <span asp-validation-for="Reserva.PacoteTuristicoId" class="text-danger small"></span>
+                    </div>
+
+                    @if (Model.PacoteInfo is not null)
+                    {
+                        <div class="alert alert-info small mb-3">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <strong>Início:</strong> @Model.PacoteInfo.DataInicio.ToString("dd/MM/yyyy")
+                                </div>
+                                <div class="col-sm-4">
+                                    <strong>Preço/pessoa:</strong> @Model.PacoteInfo.Preco.ToString("C", cultura)
+                                </div>
+                                <div class="col-sm-4">
+                                    <strong>Vagas:</strong>
+                                    @(Model.PacoteInfo.CapacidadeMaxima - Model.PacoteInfo.Reservas.Sum(r => r.NumeroParticipantes)) disponíveis
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Reserva.DataReserva" class="form-label fw-semibold">
+                                <i class="bi bi-calendar me-1"></i>Data da Reserva
+                            </label>
+                            <input asp-for="Reserva.DataReserva" class="form-control" type="date" />
+                            <span asp-validation-for="Reserva.DataReserva" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Reserva.NumeroParticipantes" class="form-label fw-semibold">
+                                <i class="bi bi-people me-1"></i>Nº de Participantes
+                            </label>
+                            <input asp-for="Reserva.NumeroParticipantes" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="Reserva.NumeroParticipantes" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg me-1"></i>Confirmar Reserva
+                        </button>
+                        <a asp-page="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Voltar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

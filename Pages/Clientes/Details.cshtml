@@ -1,0 +1,87 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.Clientes.DetailsModel
+@{
+    ViewData["Title"] = "Detalhes do Cliente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="Index">Clientes</a></li>
+                <li class="breadcrumb-item active">Detalhes</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-person-circle me-1"></i>Dados do Cliente</span>
+                <span class="badge bg-white text-info">#@Model.Cliente.Id</span>
+            </div>
+            <div class="card-body p-4">
+                <div class="row mb-3">
+                    <div class="col-sm-3 text-muted fw-semibold">Nome</div>
+                    <div class="col-sm-9 fs-5 fw-bold">@Model.Cliente.Nome</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-3 text-muted fw-semibold">E-mail</div>
+                    <div class="col-sm-9">
+                        <a href="mailto:@Model.Cliente.Email">@Model.Cliente.Email</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3 text-muted fw-semibold">Total de Reservas</div>
+                    <div class="col-sm-9">
+                        <span class="badge bg-primary fs-6">@Model.Cliente.Reservas.Count</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Cliente.Reservas.Any())
+        {
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <i class="bi bi-calendar-check me-1"></i>Reservas do Cliente
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Pacote</th>
+                                <th>Data da Reserva</th>
+                                <th class="text-center">Participantes</th>
+                                <th>Valor Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var reserva in Model.Cliente.Reservas)
+                            {
+                                <tr>
+                                    <td>@(reserva.PacoteTuristico?.Titulo ?? "—")</td>
+                                    <td>@reserva.DataReserva.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-center">@reserva.NumeroParticipantes</td>
+                                    <td>
+                                        @if (reserva.PacoteTuristico is not null)
+                                        {
+                                            @((reserva.PacoteTuristico.Preco * reserva.NumeroParticipantes).ToString("C", new System.Globalization.CultureInfo("pt-BR")))
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        <div class="d-flex gap-2">
+            <a asp-page="Edit" asp-route-id="@Model.Cliente.Id" class="btn btn-warning">
+                <i class="bi bi-pencil me-1"></i>Editar
+            </a>
+            <a asp-page="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Voltar
+            </a>
+        </div>
+    </div>
+</div>

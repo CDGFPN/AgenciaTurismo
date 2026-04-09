@@ -1,0 +1,103 @@
+@page
+@model AgenciaTurismo.Pages.Reservas.IndexModel
+@{
+    ViewData["Title"] = "Reservas";
+    var cultura = new System.Globalization.CultureInfo("pt-BR");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0"><i class="bi bi-calendar-check-fill me-2 text-primary"></i>Reservas</h2>
+        <small class="text-muted">@Model.Reservas.Count reserva(s) registrada(s)</small>
+    </div>
+    <a asp-page="Create" class="btn btn-primary">
+        <i class="bi bi-calendar-plus me-1"></i>Nova Reserva
+    </a>
+</div>
+
+@if (TempData["Sucesso"] is string msg)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle me-1"></i>@msg
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Erro"] is string err)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle me-1"></i>@err
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Pacote</th>
+                    <th>Data da Reserva</th>
+                    <th class="text-center">Participantes</th>
+                    <th>Valor Total</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Reservas.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>Nenhuma reserva registrada.
+                        </td>
+                    </tr>
+                }
+                @foreach (var reserva in Model.Reservas)
+                {
+                    var valorTotal = (reserva.PacoteTuristico?.Preco ?? 0) * reserva.NumeroParticipantes;
+                    <tr>
+                        <td class="text-muted small">#@reserva.Id</td>
+                        <td>
+                            @if (reserva.Cliente is not null)
+                            {
+                                <a asp-page="/Clientes/Details" asp-route-id="@reserva.ClienteId"
+                                   class="text-decoration-none fw-semibold">@reserva.Cliente.Nome</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted fst-italic">Cliente removido</span>
+                            }
+                        </td>
+                        <td>
+                            @if (reserva.PacoteTuristico is not null)
+                            {
+                                <a asp-page="/PacotesTuristicos/Details" asp-route-id="@reserva.PacoteTuristicoId"
+                                   class="text-decoration-none">@reserva.PacoteTuristico.Titulo</a>
+                                <br />
+                                <small class="text-muted">
+                                    Início: @reserva.PacoteTuristico.DataInicio.ToString("dd/MM/yyyy")
+                                </small>
+                            }
+                        </td>
+                        <td>@reserva.DataReserva.ToString("dd/MM/yyyy")</td>
+                        <td class="text-center">
+                            <span class="badge bg-primary">@reserva.NumeroParticipantes</span>
+                        </td>
+                        <td class="fw-semibold text-success">@valorTotal.ToString("C", cultura)</td>
+                        <td class="text-center">
+                            <a asp-page="Details" asp-route-id="@reserva.Id"
+                               class="btn btn-sm btn-outline-info me-1" title="Detalhes">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-page="Delete" asp-route-id="@reserva.Id"
+                               class="btn btn-sm btn-outline-danger" title="Cancelar">
+                                <i class="bi bi-x-circle"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

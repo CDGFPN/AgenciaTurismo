@@ -1,0 +1,14 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+## Logs
+*.log
+
+## Secrets
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json

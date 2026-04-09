@@ -1,0 +1,56 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.Clientes.EditModel
+@{
+    ViewData["Title"] = "Editar Cliente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="Index">Clientes</a></li>
+                <li class="breadcrumb-item active">Editar</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <i class="bi bi-pencil me-1"></i>Editar Cliente — #@Model.Cliente.Id
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    <input type="hidden" asp-for="Cliente.Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Nome" class="form-label fw-semibold">
+                            <i class="bi bi-person me-1"></i>Nome
+                        </label>
+                        <input asp-for="Cliente.Nome" class="form-control" />
+                        <span asp-validation-for="Cliente.Nome" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Cliente.Email" class="form-label fw-semibold">
+                            <i class="bi bi-envelope me-1"></i>E-mail
+                        </label>
+                        <input asp-for="Cliente.Email" class="form-control" type="email" />
+                        <span asp-validation-for="Cliente.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-check-lg me-1"></i>Salvar
+                        </button>
+                        <a asp-page="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Voltar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
